@@ -1,0 +1,17 @@
+---
+interface Props {
+  btnText: string;
+}
+const { btnText } = Astro.props as Props;
+---
+<button data-btn>{btnText}</button>
+
+<script>
+  console.log('Just saying hi through the console!');
+  const btns = document.querySelectorAll('[data-btn]');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      alert('Button clicked!');
+    });
+  });
+</script>

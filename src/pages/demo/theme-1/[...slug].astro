@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from "astro:content";
+import ThemePreview from "@layouts/ThemePreview.astro";
+import "/src/styles/theme-1.css";
+export async function getStaticPaths() {
+  const blogEntries = await getCollection("demos");
+  return blogEntries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"demos">;
+}
+
+const { entry } = Astro.props as Props;
+const { Content } = await render(entry);
+---
+
+<ThemePreview title={entry.data.title} theme="theme-1">
+  <Content />
+</ThemePreview>
